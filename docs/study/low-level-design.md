@@ -12,6 +12,8 @@ The current ledger includes `Account`, `Posting`, `JournalEntry`, and `Ledger`. 
 
 ## Proposed PostgreSQL design
 
+Think of the current ledger as a whiteboard and PostgreSQL as a filing cabinet. Closing Python clears the whiteboard. PBI-003 adds a way to put a complete journal entry in the cabinet and read it back later. Each company gets its own section. An entry and all its postings go into the cabinet together, and a reversal is filed as a separate record linked to the original.
+
 Store account definitions, journal entry headers, and postings separately. Give each posting references to its journal entry and account. Scope those references by tenant when introducing multi-tenancy. Write the entry header and all its postings in one database transaction so a failed write leaves no partial entry. Preserve posting order and enforce one reversal per original at the database boundary. The application must also ensure every posted entry balances across all its postings. Test persistence across restarts and rollback with real database integration tests.
 
 ## Trade-offs
