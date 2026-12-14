@@ -1,0 +1,39 @@
+# Low-level design
+
+Low-level design (LLD) turns a component into implementation details. It covers models, method contracts, validation, error cases, storage schema, and tests.
+
+## FinCore example
+
+The current ledger includes `Account`, `Posting`, `JournalEntry`, and `Ledger`. A posting contains an account ID, a debit or credit side, and an amount in integer minor units. A journal entry holds immutable postings and has its own UUID.
+
+1. `Ledger.post()` requires at least two postings and checks that each account is registered.
+2. It sums debits and credits independently. If the totals differ, it raises an error and leaves the journal unchanged.
+3. If validation passes, it appends an immutable entry. A reversal swaps posting sides and creates a new entry whose `reverses_entry_id` points to the original.
+
+## Proposed PostgreSQL design
+
+Store account definitions, journal entry headers, and postings separately. Give each posting references to its journal entry and account. Scope those references by tenant when introducing multi-tenancy. Write the entry header and all its postings in one database transaction so a failed write leaves no partial entry. Preserve posting order and enforce one reversal per original at the database boundary. The application must also ensure every posted entry balances across all its postings. Test persistence across restarts and rollback with real database integration tests.
+
+## Trade-offs
+
+### Migration, models, and connection setup
+
+The SQL migration defines the tables, constraints, and row-level security policies PostgreSQL must enforce. `ledger.py` contains Python domain models that express accounting rules. A later persistence adapter will map those models to database rows and use a connection configured at runtime. SQLAlchemy models can provide that mapping and Alembic can run versioned migrations when we introduce those tools.
+
+For local development, the adapter can read a connection string such as `FINCORE_DATABASE_URL` from the environment. The runtime role should have only the permissions needed for ledger operations and should be subject to row-level security. Schema migrations can run under a separate role with schema-changing permissions.
+
+### Database file layout
+
+Keep one migration history under `db/migrations/`. As the adapter is built, place shared engine and session setup in `db/session.py`, ledger table mappings in `db/models/ledger.py`, and ledger read and write operations in `db/ledger_repository.py`. Keep accounting rules in `ledger.py` and real PostgreSQL tests under `tests/integration/`. Add each file when its responsibility first appears. The application operation owns the transaction boundary so the repository can save a journal header and its postings together.
+
+The first adapter uses SQLAlchemy Core table mappings. Apply the SQL migration separately because it owns the constraints and row-level security policies. Inside `tenant_transaction(engine, tenant_id)`, create `LedgerRepository(session, tenant_id)` using the same trusted tenant ID. Provision the tenant first. When registering an account, pass the account UUID and its human-readable code, for example `repo.add_account(cash_id, Account("cash", "Cash"))`. Use `str(cash_id)` in postings that will be persisted. A later `repo.get(entry_id)` restores the original entry UUID and posting order.
+
+The [initial PostgreSQL migration](../../db/migrations/001_ledger_schema.sql) uses composite foreign keys. A posting references its account by both tenant ID and account UUID, so knowing another tenant's account UUID is insufficient to create a valid reference. Row-level security restricts visible and writable rows by transaction tenant context. That context must come from trusted application code on a restricted database connection.
+
+The current in-memory model keeps the accounting rules easy to exercise with unit tests. Database persistence adds migrations, transaction boundaries, constraints, and integration checks. Schema and transaction details are proposals for the persistence phase.
+
+## Check your understanding
+
+If writing the second posting fails, what state should a subsequent ledger read return?
+
+[High-level design](high-level-design.md) · [Study guide index](README.md)
