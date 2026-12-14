@@ -1,0 +1,51 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+.envrc
+.netrc
+.pgpass
+pgpass.conf
+.aws/
+.codex/
+.agents/
+secrets/
+credentials/
+credentials*.json
+*service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Private inputs and local database state
+/data/
+/uploads/
+/evidence/
+/backups/
+/pgdata/
+*.dump
+*.backup
+*.sqlite*
+*.db
+
+# Python environments, caches, and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local editor settings and logs
+.idea/
+.vscode/
+*.log

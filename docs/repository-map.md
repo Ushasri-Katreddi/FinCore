@@ -1,6 +1,7 @@
 # Repository map
 
 - [AGENTS.md](../AGENTS.md) defines workspace engineering rules.
+- [.gitignore](../.gitignore) excludes local credentials, private data directories, database artifacts, and development output.
 - [features.md](../features.md) tracks PBIs, acceptance criteria, completion evidence, and journals.
 - [features/](../features/) contains dated work and decision journals.
 - [docs/standards/](standards/feature-documentation.md) defines the tracker, journal, and study guide conventions.
