@@ -50,7 +50,7 @@ Reviewed the wallet rules against the implementation and tests. The developer co
 
 ## PBI-003 · PostgreSQL Ledger Persistence and Tenant Isolation
 
-**Status** — Active. Initial migration applied and Python save/load adapter implemented. PostgreSQL integration tests are written. A live run is pending.
+**Status** — Closed on December 15, 2026. The full suite passed with 21 unit tests and four live PostgreSQL integration tests.
 
 **User story** — As a finance operator, I want my organization's journal entries and reversals to survive restarts and stay private to my organization.
 

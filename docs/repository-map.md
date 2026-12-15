@@ -23,4 +23,4 @@ The study guides include proposed FinCore architecture and ledger implementation
 
 PBI-001 is closed. PBI-002 implementation is verified by nine ledger tests. The developer walkthrough is pending.
 
-PBI-003 has an initial migration and save/load adapter. The migration was applied to local PostgreSQL and all four tables were confirmed. The [database setup walkthrough](../features/2026-12-15_feature.md) records the restricted-role setup. Live PostgreSQL save/load, rollback, reversal, and tenant isolation checks are pending.
+PBI-003 is closed. The migration and save/load adapter passed live PostgreSQL checks for persistence across reconnection, reversals, rollback, tenant isolation, and update/delete denial. The [database setup walkthrough](../features/2026-12-15_feature.md) records the restricted-role setup and verification.
