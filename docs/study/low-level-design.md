@@ -24,6 +24,52 @@ Think of the current ledger as a whiteboard and PostgreSQL as a filing cabinet. 
 
 Store account definitions, journal entry headers, and postings separately. Give each posting references to its journal entry and account. Scope those references by tenant when introducing multi-tenancy. Write the entry header and all its postings in one database transaction so a failed write leaves no partial entry. Preserve posting order and enforce one reversal per original at the database boundary. The application must also ensure every posted entry balances across all its postings. Test persistence across restarts and rollback with real database integration tests.
 
+### Current ledger schema and relationship keys
+
+```mermaid
+erDiagram
+    tenants ||--o{ ledger_accounts : owns
+    tenants ||--o{ journal_entries : owns
+    journal_entries ||--o{ postings : contains
+    ledger_accounts ||--o{ postings : receives
+    journal_entries o|--o| journal_entries : reverses
+
+    tenants {
+        uuid tenant_id PK
+    }
+    ledger_accounts {
+        uuid tenant_id PK, FK
+        uuid account_id PK
+        text account_code
+        text name
+    }
+    journal_entries {
+        uuid tenant_id PK, FK
+        uuid entry_id PK
+        uuid reverses_entry_id FK "Nullable"
+    }
+    postings {
+        uuid tenant_id PK, FK
+        uuid entry_id PK, FK
+        integer position PK
+        uuid account_id FK
+        text side
+        bigint amount "Minor units"
+    }
+```
+
+Fields marked PK together form one composite primary key. The foreign key mappings are:
+
+- `ledger_accounts.tenant_id → tenants.tenant_id`
+- `journal_entries.tenant_id → tenants.tenant_id`
+- `postings.(tenant_id, entry_id) → journal_entries.(tenant_id, entry_id)`
+- `postings.(tenant_id, account_id) → ledger_accounts.(tenant_id, account_id)`
+- `journal_entries.(tenant_id, reverses_entry_id) → journal_entries.(tenant_id, entry_id)`
+
+Join on every column in the foreign key. The tenant field in each composite reference keeps the related records in the same tenant. A reversal can point to one original, and the unique constraint allows at most one reversal for each original within a tenant. Account codes are unique per tenant. Posting amounts are positive integer minor units, sides are debit or credit, and positions are nonnegative. The SQL relationships allow an entry to have zero postings. The Python journal model requires at least two and equal debit and credit totals.
+
+See the [initial ledger migration](../../db/migrations/001_ledger_schema.sql) for the definitions and row-level security policies.
+
 ## Trade-offs
 
 ### Migration, models, and connection setup
