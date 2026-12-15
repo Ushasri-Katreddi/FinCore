@@ -50,7 +50,7 @@ Reviewed the wallet rules against the implementation and tests. The developer co
 
 ## PBI-003 · PostgreSQL Ledger Persistence and Tenant Isolation
 
-**Status** — Active. Initial migration and Python save/load adapter are implemented. PostgreSQL migration, persistence, rollback, and RLS integration checks are pending.
+**Status** — Active. Initial migration applied to local PostgreSQL. The Python save/load adapter is implemented. Live save/load, rollback, reversal, and tenant isolation checks are pending.
 
 **User story** — As a finance operator, I want my organization's journal entries and reversals to survive restarts and stay private to my organization.
 
@@ -62,3 +62,4 @@ Reviewed the wallet rules against the implementation and tests. The developer co
 - Verify reversal and append-only guarantees with PostgreSQL integration tests.
 
 - [December 14 schema checkpoint](features/2026-12-14_feature.md#pbi-003--postgresql-ledger-persistence-and-tenant-isolation)
+- [December 15 database setup walkthrough](features/2026-12-15_feature.md)
