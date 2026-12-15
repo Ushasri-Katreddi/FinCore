@@ -15,6 +15,7 @@
 - [db/session.py](../db/session.py) configures the PostgreSQL engine and sets tenant context per transaction.
 - [db/models/ledger.py](../db/models/ledger.py) maps ledger tables for SQLAlchemy queries.
 - [db/ledger_repository.py](../db/ledger_repository.py) saves and loads ledger records using a caller-owned transaction.
+- [db/demo/001_synthetic_sale.sql](../db/demo/001_synthetic_sale.sql) inserts and displays a synthetic sale under the restricted role in pgAdmin.
 - [requirements.txt](../requirements.txt) lists the Python database dependencies.
 
 ## Active checkpoint
