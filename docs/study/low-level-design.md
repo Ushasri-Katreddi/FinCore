@@ -12,6 +12,10 @@ The current ledger includes `Account`, `Posting`, `JournalEntry`, and `Ledger`. 
 
 ## Proposed PostgreSQL design
 
+### Connect to the local PostgreSQL service
+
+On this Windows setup, PostgreSQL 18 is installed under `C:/Program Files/PostgreSQL/18/bin/`. Use the full path to `pg_isready.exe` to verify that `127.0.0.1:5432` is accepting connections, then use the full path to `psql.exe` to test login interactively. Readiness confirms the server responds. Signing in confirms the role and password work.
+
 ### How ledger data enters the database
 
 A Python caller supplies the data today. It registers account UUIDs, creates `Posting` objects with an account UUID, side, and amount in minor units, and groups the postings into a `JournalEntry`. The journal entry checks the balance before the repository receives it. Inside a tenant-scoped transaction, `LedgerRepository.save()` inserts a journal header and then the ordered posting rows. The migration's foreign keys require those rows to refer to accounts and a journal entry in that tenant. A CSV importer or API can later construct the same domain objects from validated input.
