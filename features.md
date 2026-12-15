@@ -50,7 +50,7 @@ Reviewed the wallet rules against the implementation and tests. The developer co
 
 ## PBI-003 · PostgreSQL Ledger Persistence and Tenant Isolation
 
-**Status** — Active. Initial migration applied to local PostgreSQL. The Python save/load adapter is implemented. Live save/load, rollback, reversal, and tenant isolation checks are pending.
+**Status** — Active. Initial migration applied and Python save/load adapter implemented. PostgreSQL integration tests are written. A live run is pending.
 
 **User story** — As a finance operator, I want my organization's journal entries and reversals to survive restarts and stay private to my organization.
 

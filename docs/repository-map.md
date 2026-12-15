@@ -10,6 +10,7 @@
 - [test_wallet.py](../test_wallet.py) verifies construction, movement outcomes, history protection, and both sides of transfers.
 - [ledger.py](../ledger.py) defines account registration, postings, immutable journal entries, and linked reversals.
 - [test_ledger.py](../test_ledger.py) verifies registration, balanced posting, distinct entry IDs, and reversal behavior.
+- [test_ledger_postgres.py](../test_ledger_postgres.py) exercises the repository under a restricted PostgreSQL role against a local test database.
 - [db/migrations/](../db/migrations/001_ledger_schema.sql) holds PostgreSQL schema migrations. The first migration defines tenant-scoped ledger tables and row-level security policies.
 - [db/session.py](../db/session.py) configures the PostgreSQL engine and sets tenant context per transaction.
 - [db/models/ledger.py](../db/models/ledger.py) maps ledger tables for SQLAlchemy queries.
