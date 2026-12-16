@@ -6,6 +6,10 @@ Reconciliation compares independent records about the same financial activity an
 
 ## FinCore example
 
+### Before reconciliation begins
+
+In PBI-004, a CSV import reads a spreadsheet-style file, validates its rows, and converts them into records FinCore can compare later. For example, line 2 in `payments.csv` might report an expected ₹500 payment, while line 2 in `bank-statement.csv` reports a ₹480 deposit. FinCore stores the amounts as 50000 and 48000 paise. Evidence tracking keeps the original files and links each imported record to its file and source row, so an analyst can check where each amount came from. A later reconciliation run will decide whether those records match and flag any unexplained difference. Importing a bank statement creates no ledger postings.
+
 An internal payment shows ₹500 and the settlement file shows ₹480. If the file explicitly records a ₹20 fee, the gross and net amounts can be explained. Without that evidence the difference needs review.
 
 Ledger balancing compares total debits and credits within one journal entry. Reconciliation compares the ledger or another internal record with an independent source, such as a bank statement. A balanced entry can still be missing from the bank statement, duplicated in the ledger, or recorded for the wrong amount.
