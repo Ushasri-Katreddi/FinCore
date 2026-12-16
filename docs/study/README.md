@@ -4,6 +4,8 @@ Work through the guides alongside the active PBI. For each topic, read the expla
 
 ## Product context
 
+- [Rust and Python for FinCore](rust-and-python.md)
+
 - [High-level design](high-level-design.md)
 - [Low-level design](low-level-design.md)
 

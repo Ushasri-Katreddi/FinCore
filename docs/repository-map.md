@@ -20,6 +20,8 @@
 
 ## Active checkpoint
 
+The [language trade-offs guide](study/rust-and-python.md) documents the planned TypeScript frontend and when to consider Rust for a measured backend bottleneck.
+
 The study guides include proposed FinCore architecture and ledger implementation details. [High-level design](study/high-level-design.md) · [Low-level design](study/low-level-design.md)
 
 PBI-001 is closed. PBI-002 implementation is verified by nine ledger tests. The developer walkthrough is pending.
